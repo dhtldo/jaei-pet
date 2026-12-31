@@ -1634,10 +1634,54 @@ body {
   z-index: 60; white-space: nowrap;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ---- 부모님 보기 전용 모드 (?mode=parent) ---- */
+.parent-badge {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-height: 36px; padding: 0 12px; border-radius: 999px;
+  border: 2px solid #9AD8B0; background: #E7FAEE; color: #17603A;
+  font-family: 'Galmuri11', 'Pretendard', monospace; font-size: 11.5px; font-weight: 700;
+  white-space: nowrap; line-height: 1.1;
+}
+.parent-badge[hidden], .parent-card[hidden] { display: none !important; }
+.parent-badge.live { border-color: #8AD8B0; background: #E7FAEE; color: #17603A; }
+.parent-badge.warn { border-color: #F0C36A; background: #FFF6DD; color: #7A5200; }
+.parent-badge.off { border-color: #F2A0A0; background: #FDEBEB; color: #9B1C1C; }
+.parent-badge.wait { border-color: #C6C0E0; background: #F3F1FB; color: #4B4370; }
+.parent-card {
+  background: var(--card);
+  border: 2px solid var(--card-border);
+  border-radius: 18px;
+  padding: 10px 14px 11px;
+  margin: 0 0 10px;
+  box-shadow: 0 3px 0 var(--card-border);
+}
+.parent-card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.parent-card-label { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 14px; color: var(--ink-soft); }
+.parent-card-progress { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 18px; color: var(--ink); white-space: nowrap; }
+.parent-progress-track { height: 8px; border-radius: 999px; background: rgba(120, 100, 60, 0.16); overflow: hidden; margin: 7px 0 6px; }
+.parent-progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #FF9EB5, #FFC46B); transition: width 0.35s ease; }
+.parent-card-meta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--ink-soft); }
+#parentLastSync { font-family: 'Galmuri11', 'Pretendard', monospace; font-size: 11px; }
+@media (prefers-color-scheme: dark) {
+  .parent-badge.live { border-color: #3E8E66; background: #1B3528; color: #9BE7BE; }
+  .parent-badge.warn { border-color: #8E6A1E; background: #3A2E12; color: #FFD98A; }
+  .parent-badge.off { border-color: #8E3B3B; background: #3A1C1C; color: #FFB0B0; }
+  .parent-badge.wait { border-color: #55507A; background: #262340; color: #C9C3EC; }
+  .parent-progress-track { background: rgba(255, 255, 255, 0.12); }
+}
+.app.parent-mode .topbar { flex-wrap: wrap; }
+.app.parent-mode #lockBtn,
+.app.parent-mode #shellColorBtn,
+.app.parent-mode #soundBtn,
+.app.parent-mode .bottom-bar,
+.app.parent-mode #giftBanner { display: none !important; }
 </style>
 <script>
 (function() {
   try {
+    // 부모님 보기 전용 모드에서는 기본값 시드를 넣지 않는다 (Firebase에서 읽기만 함)
+    if (new URLSearchParams(location.search).get('mode') === 'parent') return;
     if (!localStorage.getItem('jaei_standalone_seeded_v1')) {
       const seed = {"del_d1": "1", "del_d2": "1", "del_d3": "1", "del_d4": "1", "del_d5": "1", "del_d6": "1", "del_d7": "1", "hunger_day": "2026-12-29", "last_hunger_decay_ts": "1798534667064", "mission_c1798441827878": "{\"id\":\"c1798441827878\",\"emoji\":\"🛏️\",\"title\":\"이불 정리\",\"xp\":20,\"coin\":2,\"requirePhoto\":true}", "mission_c1798441872634": "{\"id\":\"c1798441872634\",\"emoji\":\"📚\",\"title\":\"아침독서+아침식사\",\"xp\":20,\"coin\":2,\"requirePhoto\":true}", "mission_c1798441893920": "{\"id\":\"c1798441893920\",\"emoji\":\"🔢\",\"title\":\"조안호\",\"xp\":20,\"coin\":2,\"days\":[1,2,3,4,5,6]}", "mission_c1798441911282": "{\"id\":\"c1798441911282\",\"emoji\":\"🎹\",\"title\":\"피아노 학원\",\"xp\":20,\"coin\":2,\"days\":[1,2,3,4,5]}", "mission_c1798442133359": "{\"id\":\"c1798442133359\",\"emoji\":\"🇰🇷\",\"title\":\"스토리 한국사\",\"xp\":20,\"coin\":2,\"requirePhoto\":true}", "mission_c1798442422011": "{\"id\":\"c1798442422011\",\"emoji\":\"🍚\",\"title\":\"점심식사\",\"xp\":20,\"coin\":2,\"days\":[1,2,3,4,5]}", "mission_c1798442855632": "{\"id\":\"c1798442855632\",\"emoji\":\"🧮\",\"title\":\"착한수학 가기\",\"xp\":20,\"coin\":2,\"days\":[3]}", "mission_c1798442883346": "{\"id\":\"c1798442883346\",\"emoji\":\"🎧\",\"title\":\"라즈키즈\",\"xp\":20,\"coin\":2,\"days\":[0,1,2,3,4,5,6]}", "mission_c1798445913020": "{\"id\":\"c1798445913020\",\"emoji\":\"📚\",\"title\":\"한글 독서\",\"xp\":20,\"coin\":2,\"days\":[6]}", "mission_c1798445929273": "{\"id\":\"c1798445929273\",\"emoji\":\"📚\",\"title\":\"한글 독서\",\"xp\":20,\"coin\":2,\"days\":[0]}", "mission_c1798446149569": "{\"id\":\"c1798446149569\",\"emoji\":\"✏️\",\"title\":\"착한 수학 가기\",\"xp\":20,\"coin\":2,\"days\":[1]}", "mission_order": "[\"c1798441827878\",\"c1798442855632\",\"c1798441893920\",\"c1798442133359\",\"c1798442883346\"]", "mission_order_0": "[\"c1798441827878\",\"c1798441872634\",\"c1798442133359\",\"c1798442883346\",\"c1798445929273\"]", "mission_order_1": "[\"c1798441827878\",\"c1798441872634\",\"c1798446149569\",\"c1798442422011\",\"c1798441893920\",\"c1798441911282\",\"c1798442133359\",\"c1798442883346\"]", "mission_order_2": "[\"c1798441827878\",\"c1798441872634\",\"c1798441893920\",\"c1798442422011\",\"c1798441911282\",\"c1798442133359\",\"c1798442883346\"]", "mission_order_3": "[\"c1798441827878\",\"c1798441872634\",\"c1798442855632\",\"c1798442422011\",\"c1798441893920\",\"c1798442133359\",\"c1798441911282\",\"c1798442883346\"]", "mission_order_4": "[\"c1798441827878\",\"c1798441872634\",\"c1798441893920\",\"c1798442133359\",\"c1798442422011\",\"c1798441911282\",\"c1798442883346\"]", "mission_order_5": "[\"c1798441827878\",\"c1798441872634\",\"c1798441893920\",\"c1798442422011\",\"c1798441911282\",\"c1798442133359\",\"c1798442883346\"]", "mission_order_6": "[\"c1798441827878\",\"c1798441872634\",\"c1798441893920\",\"c1798442133359\",\"c1798442883346\",\"c1798445913020\"]", "pet_clean": "50", "pet_coins": "0", "pet_gifts": "0", "pet_happy": "50", "pet_hunger": "50", "pet_savings": "0", "pet_sound": "on", "pet_streak": "0", "pet_xp": "0"};
       for (const [k, v] of Object.entries(seed)) {
@@ -1658,9 +1702,22 @@ body {
         <h1 class="brand-title" style="white-space:nowrap;font-size:19px">재이의 펫 키우기</h1>
       </div>
       <div class="top-actions">
+        <span class="parent-badge wait" id="parentBadge" hidden>👀 보기 전용 · 연결 중…</span>
         <button class="pill-btn" id="lockBtn" type="button" aria-label="보기 잠금 켜기 끄기" title="이 기기에서만 보기 잠금">🔓</button>
         <button class="pill-btn" id="shellColorBtn" type="button" aria-label="게임기 색깔 바꾸기" title="틀 색깔 바꾸기" style="font-size:21px;padding:6px 12px;min-width:46px;min-height:44px">🎨</button>
         <button class="pill-btn" id="soundBtn" type="button" aria-label="소리 켜기 끄기">🔊 ON</button>
+      </div>
+    </div>
+
+    <div class="parent-card" id="parentCard" hidden>
+      <div class="parent-card-top">
+        <span class="parent-card-label">오늘 미션</span>
+        <span class="parent-card-progress" id="parentProgress">0 / 0 완료</span>
+      </div>
+      <div class="parent-progress-track"><div class="parent-progress-fill" id="parentProgressFill"></div></div>
+      <div class="parent-card-meta">
+        <span>마지막 동기화</span>
+        <span id="parentLastSync">아직 없음</span>
       </div>
     </div>
 
@@ -2076,12 +2133,496 @@ body {
   function lsGet(k, fb) {
     try { const v = localStorage.getItem(k); return v === null ? fb : v; } catch { return fb; }
   }
-  function lsSet(k, v) { try { localStorage.setItem(k, String(v)); } catch {} }
-  function lsRemove(k) { try { localStorage.removeItem(k); } catch {} }
+  function lsSet(k, v) {
+    if (IS_PARENT) return; // 부모님 보기 전용 모드: 수정 원천 차단
+    try { localStorage.setItem(k, String(v)); } catch {}
+    queueSyncSet(k, String(v));
+  }
+  function lsRemove(k) {
+    if (IS_PARENT) return; // 부모님 보기 전용 모드: 수정 원천 차단
+    try { localStorage.removeItem(k); } catch {}
+    queueSyncRemove(k);
+  }
   function lsKeys() {
     const out = [];
     try { for (let i = 0; i < localStorage.length; i++) out.push(localStorage.key(i)); } catch {}
     return out;
+  }
+
+  /* ==========================================================================
+     Firebase Realtime Database 실시간 동기화 (가벼운 REST + EventSource SSE)
+     - 경로: {RTDB_URL}/{SYNC_KEY}/state.json  (값은 localStorage 문자열 그대로)
+     - 재이 모드: 로컬 변경 즉시 PATCH, SSE로 실시간 수신, 첫 로드 시 클라우드가
+       비어 있으면 현재 로컬(시드 포함)을 1회 업로드
+     - 부모 모드(?mode=parent): 읽기 전용. 어떤 경우에도 클라우드로 쓰지 않음
+     ========================================================================== */
+  const RTDB_URL = 'https://jaei-pet-default-rtdb.firebaseio.com';
+  const SYNC_KEY = 'jaei_jos3y6lfaausknwsp84feh6w';
+  const SYNC_STATE_URL = RTDB_URL + '/' + SYNC_KEY + '/state.json';
+  const SYNC_PENDING_KEY = 'jaei_sync_pending_v1';
+  const SYNC_LOCAL_ONLY = new Set(['jaei_standalone_seeded_v1', 'shell_color', 'pet_view_locked', 'pet_page_view', SYNC_PENDING_KEY]);
+
+  const IS_PARENT = (() => {
+    try { return new URLSearchParams(location.search).get('mode') === 'parent'; } catch { return false; }
+  })();
+  if (IS_PARENT) {
+    const rootEl = document.getElementById('appRoot');
+    if (rootEl) rootEl.classList.add('parent-mode');
+    const pbEl = document.getElementById('parentBadge');
+    if (pbEl) pbEl.hidden = false;
+    const pcEl = document.getElementById('parentCard');
+    if (pcEl) pcEl.hidden = false;
+  }
+
+  // Firebase 키 금지 문자(. $ # [ ] /) 안전 인코딩/디코딩
+  function encodeFbKey(k) {
+    return String(k)
+      .replace(/%/g, '%25')
+      .replace(/\./g, '%2E')
+      .replace(/\$/g, '%24')
+      .replace(/#/g, '%23')
+      .replace(/\[/g, '%5B')
+      .replace(/\]/g, '%5D')
+      .replace(/\//g, '%2F');
+  }
+  function decodeFbKey(k) {
+    return String(k)
+      .replace(/%2F/gi, '/')
+      .replace(/%5B/gi, '[')
+      .replace(/%5D/gi, ']')
+      .replace(/%23/gi, '#')
+      .replace(/%24/gi, '$')
+      .replace(/%2E/gi, '.')
+      .replace(/%25/gi, '%');
+  }
+  function isSyncKey(k) {
+    return typeof k === 'string' && k.length > 0 && !k.startsWith('jaei_') && !SYNC_LOCAL_ONLY.has(k);
+  }
+  function rawGet(k) { try { return localStorage.getItem(k); } catch { return null; } }
+  function rawSet(k, v) { try { localStorage.setItem(k, String(v)); } catch {} }
+  function rawDel(k) { try { localStorage.removeItem(k); } catch {} }
+
+  let syncPending = {};          // key -> string | null (null = 삭제)
+  let syncFlushing = false;
+  let syncFlushTimer = null;
+  let syncStatus = 'connecting'; // connecting | live | polling | offline | waiting
+  let syncLastAt = 0;
+  let syncEs = null;
+  let syncPollTimer = null;
+  let syncUploading = false;
+  let syncFailCount = 0;
+  let syncHasCloudData = false;
+  let syncReady = false; // 첫 클라우드 상태 확인 전에는 PATCH를 보내지 않는다 (초기 업로드 레이스 방지)
+
+  function loadSyncPending() {
+    try {
+      const raw = localStorage.getItem(SYNC_PENDING_KEY);
+      const o = raw ? JSON.parse(raw) : null;
+      syncPending = (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+    } catch { syncPending = {}; }
+  }
+  function saveSyncPending() {
+    try {
+      if (Object.keys(syncPending).length) localStorage.setItem(SYNC_PENDING_KEY, JSON.stringify(syncPending));
+      else localStorage.removeItem(SYNC_PENDING_KEY);
+    } catch {}
+  }
+  function scheduleSyncFlush(delay) {
+    if (IS_PARENT) return;
+    if (syncFlushTimer) clearTimeout(syncFlushTimer);
+    syncFlushTimer = setTimeout(() => { syncFlushTimer = null; flushSyncPending(); }, typeof delay === 'number' ? delay : 120);
+  }
+  function queueSyncSet(k, v) {
+    if (IS_PARENT || !isSyncKey(k)) return;
+    syncPending[k] = String(v);
+    saveSyncPending();
+    scheduleSyncFlush();
+  }
+  function queueSyncRemove(k) {
+    if (IS_PARENT || !isSyncKey(k)) return;
+    syncPending[k] = null;
+    saveSyncPending();
+    scheduleSyncFlush();
+  }
+  // 앱 시작 시 이전 오프라인 세션에서 남긴 미전송 변경을 즉시 불러온다
+  if (!IS_PARENT) loadSyncPending();
+
+  function setSyncStatus(st) {
+    if (syncStatus === st) return;
+    syncStatus = st;
+    updateParentUI();
+  }
+
+  function collectLocalSnapshot() {
+    const out = {};
+    for (const k of lsKeys()) {
+      if (!isSyncKey(k)) continue;
+      const v = rawGet(k);
+      if (v !== null) out[encodeFbKey(k)] = v;
+    }
+    return out;
+  }
+
+  // 클라우드 전체 상태를 로컬에 반영 (data === null이면 로컬 앱 데이터 비움)
+  function applyCloudFull(data) {
+    const cloud = {};
+    syncHasCloudData = !!(data && typeof data === 'object');
+    if (syncHasCloudData) {
+      for (const ek of Object.keys(data)) {
+        const v = data[ek];
+        if (v === null || v === undefined) continue;
+        const k = decodeFbKey(ek);
+        if (!isSyncKey(k)) continue;
+        cloud[k] = typeof v === 'string' ? v : (typeof v === 'object' ? JSON.stringify(v) : String(v));
+      }
+    }
+    let changed = false;
+    for (const k of lsKeys()) {
+      if (!isSyncKey(k)) continue;
+      if (!Object.prototype.hasOwnProperty.call(cloud, k) && !Object.prototype.hasOwnProperty.call(syncPending, k)) {
+        rawDel(k);
+        changed = true;
+      }
+    }
+    for (const k of Object.keys(cloud)) {
+      if (Object.prototype.hasOwnProperty.call(syncPending, k)) continue; // 아직 안 올라간 로컬 변경은 유지
+      if (rawGet(k) !== cloud[k]) { rawSet(k, cloud[k]); changed = true; }
+    }
+    return changed;
+  }
+
+  // SSE patch 이벤트: 바뀐 키만 반영
+  function applyCloudPatch(data) {
+    if (!data || typeof data !== 'object') return false;
+    let changed = false;
+    for (const ek of Object.keys(data)) {
+      const v = data[ek];
+      const k = decodeFbKey(ek);
+      if (!isSyncKey(k)) continue;
+      if (Object.prototype.hasOwnProperty.call(syncPending, k)) continue;
+      if (v === null || v === undefined) {
+        if (rawGet(k) !== null) { rawDel(k); changed = true; }
+      } else {
+        const sv = typeof v === 'string' ? v : (typeof v === 'object' ? JSON.stringify(v) : String(v));
+        if (rawGet(k) !== sv) { rawSet(k, sv); changed = true; }
+      }
+    }
+    return changed;
+  }
+
+  function afterCloudData(changed) {
+    syncLastAt = Date.now();
+    // 부모 모드는 데이터 도착 자체로 화면(대기 문구 → 미션 목록)이 바뀔 수 있어 항상 다시 그린다
+    if (changed || IS_PARENT) {
+      try { render(); } catch {}
+      try { if (!document.getElementById('closetModal').hidden) renderCloset(); } catch {}
+      try { if (!document.getElementById('bankModal').hidden) renderBankModal(); } catch {}
+    }
+    updateParentUI();
+  }
+
+  async function fetchCloudState() {
+    try {
+      const res = await fetch(SYNC_STATE_URL, { cache: 'no-store' });
+      if (!res.ok) return { ok: false, status: res.status };
+      const text = await res.text();
+      let data = null;
+      if (text && text !== 'null') {
+        try { data = JSON.parse(text); } catch { return { ok: false, status: 'parse' }; }
+      }
+      return { ok: true, data };
+    } catch (e) {
+      return { ok: false, error: String(e) };
+    }
+  }
+
+  // 재이 모드: 현재 로컬 상태를 클라우드로 1회 전체 업로드
+  async function uploadLocalSnapshot() {
+    if (IS_PARENT || syncUploading) return false;
+    syncUploading = true;
+    try {
+      const res = await fetch(SYNC_STATE_URL, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(collectLocalSnapshot()),
+      });
+      if (!res.ok) return false;
+      syncPending = {};
+      saveSyncPending();
+      syncLastAt = Date.now();
+      return true;
+    } catch {
+      return false;
+    } finally {
+      syncUploading = false;
+    }
+  }
+
+  // 재이 모드: 대기 중인 로컬 변경을 한 번에 PATCH (null 값은 삭제)
+  async function flushSyncPending() {
+    if (IS_PARENT || syncFlushing || !syncReady) return;
+    const keys = Object.keys(syncPending);
+    if (keys.length === 0) return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) { scheduleSyncFlush(4000); return; }
+    syncFlushing = true;
+    const sent = {};
+    const body = {};
+    for (const k of keys) {
+      sent[k] = syncPending[k];
+      body[encodeFbKey(k)] = syncPending[k];
+    }
+    let ok = false;
+    try {
+      const res = await fetch(SYNC_STATE_URL, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      ok = res.ok;
+    } catch { ok = false; }
+    syncFlushing = false;
+    if (ok) {
+      syncFailCount = 0;
+      for (const k of keys) {
+        if (Object.prototype.hasOwnProperty.call(syncPending, k) && syncPending[k] === sent[k]) delete syncPending[k];
+      }
+      saveSyncPending();
+      syncLastAt = Date.now();
+      if (Object.keys(syncPending).length) scheduleSyncFlush(60);
+    } else {
+      // 오프라인/실패 → 조금씩 간격을 늘려 재시도 (로컬 동작은 계속)
+      syncFailCount = Math.min(6, syncFailCount + 1);
+      scheduleSyncFlush(Math.min(15000, 1000 * Math.pow(2, syncFailCount)));
+    }
+  }
+
+  function parseSsePayload(ev) {
+    try {
+      const payload = JSON.parse(ev.data);
+      if (payload && typeof payload === 'object' && Object.prototype.hasOwnProperty.call(payload, 'data')) {
+        const path = typeof payload.path === 'string' ? payload.path : '/';
+        return { path, data: payload.data };
+      }
+      return { path: '/', data: payload };
+    } catch { return null; }
+  }
+
+  function startSSE() {
+    if (typeof EventSource === 'undefined') {
+      if (IS_PARENT) { setSyncStatus('polling'); startPollFallback(); }
+      return;
+    }
+    if (syncEs) { try { syncEs.close(); } catch {} }
+    let es;
+    try { es = new EventSource(SYNC_STATE_URL); } catch {
+      if (IS_PARENT) { setSyncStatus('offline'); startPollFallback(); }
+      return;
+    }
+    syncEs = es;
+    es.addEventListener('open', () => {
+      if (syncEs !== es) return;
+      stopPollFallback();
+      if (!IS_PARENT || syncHasCloudData) setSyncStatus('live');
+      if (!IS_PARENT) flushSyncPending();
+    });
+    es.addEventListener('put', (ev) => {
+      if (syncEs !== es) return;
+      const p = parseSsePayload(ev);
+      if (!p || p.path !== '/') return;
+      if (p.data === null || p.data === undefined) {
+        if (IS_PARENT) {
+          const changed = applyCloudFull(null);
+          setSyncStatus('waiting');
+          afterCloudData(changed);
+        } else {
+          uploadLocalSnapshot().then((ok) => { if (ok) setSyncStatus('live'); });
+        }
+        return;
+      }
+      const changed = applyCloudFull(p.data);
+      setSyncStatus('live');
+      afterCloudData(changed);
+      if (!IS_PARENT) flushSyncPending();
+    });
+    es.addEventListener('patch', (ev) => {
+      if (syncEs !== es) return;
+      const p = parseSsePayload(ev);
+      if (!p || p.path !== '/') return;
+      const changed = applyCloudPatch(p.data);
+      setSyncStatus('live');
+      afterCloudData(changed);
+    });
+    es.addEventListener('keep-alive', () => {
+      if (syncEs !== es) return;
+      if (syncStatus !== 'live' && (!IS_PARENT || syncHasCloudData)) setSyncStatus('live');
+    });
+    es.addEventListener('cancel', () => {
+      if (syncEs !== es) return;
+      if (IS_PARENT) { setSyncStatus('offline'); startPollFallback(); }
+    });
+    es.onerror = () => {
+      if (syncEs !== es) return;
+      if (es.readyState === 2) {
+        // CLOSED: 재연결이 멈춘 경우 잠시 뒤 새로 연결
+        if (IS_PARENT) setSyncStatus('offline');
+        setTimeout(() => { if (syncEs === es) startSSE(); }, 5000);
+      } else if (IS_PARENT) {
+        setSyncStatus('polling');
+      }
+      if (IS_PARENT) startPollFallback();
+    };
+  }
+
+  async function pollCloudOnce() {
+    const r = await fetchCloudState();
+    if (!r.ok) {
+      if (syncEs && syncEs.readyState === 1) setSyncStatus('live');
+      else setSyncStatus('offline');
+      return;
+    }
+    if (r.data === null) {
+      const changed = applyCloudFull(null);
+      setSyncStatus('waiting');
+      afterCloudData(changed);
+      return;
+    }
+    const changed = applyCloudFull(r.data);
+    if (!(syncEs && syncEs.readyState === 1)) setSyncStatus('polling');
+    afterCloudData(changed);
+  }
+  function startPollFallback() {
+    if (!IS_PARENT) return;
+    if (syncPollTimer) return;
+    syncPollTimer = setInterval(() => {
+      if (syncEs && syncEs.readyState === 1) { stopPollFallback(); return; }
+      pollCloudOnce();
+    }, 5000);
+  }
+  function stopPollFallback() {
+    if (syncPollTimer) { clearInterval(syncPollTimer); syncPollTimer = null; }
+  }
+
+  // 백그라운드 복귀/온라인 복귀 시 즉시 1회 재동기화
+  async function resyncNow() {
+    const r = await fetchCloudState();
+    if (!r.ok) {
+      if (IS_PARENT) { setSyncStatus('offline'); startPollFallback(); }
+      return;
+    }
+    if (r.data === null) {
+      if (IS_PARENT) {
+        const changed = applyCloudFull(null);
+        setSyncStatus('waiting');
+        afterCloudData(changed);
+      } else {
+        const ok = await uploadLocalSnapshot();
+        syncReady = true;
+        if (ok) setSyncStatus('live');
+      }
+    } else {
+      const changed = applyCloudFull(r.data);
+      if (IS_PARENT) {
+        if (syncEs && syncEs.readyState === 1) setSyncStatus('live');
+        else setSyncStatus('polling');
+      } else {
+        syncReady = true;
+      }
+      afterCloudData(changed);
+    }
+    if (!IS_PARENT) flushSyncPending();
+    if (!syncEs || syncEs.readyState === 2) startSSE();
+  }
+
+  async function initSync() {
+    if (IS_PARENT) {
+      updateParentUI();
+      const r = await fetchCloudState();
+      if (!r.ok) {
+        setSyncStatus('offline');
+        startPollFallback();
+      } else if (r.data === null) {
+        const changed = applyCloudFull(null);
+        setSyncStatus('waiting');
+        afterCloudData(changed);
+      } else {
+        const changed = applyCloudFull(r.data);
+        afterCloudData(changed);
+      }
+      startSSE();
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') resyncNow(); });
+      window.addEventListener('online', () => resyncNow());
+      return;
+    }
+    // 재이 모드
+    const r = await fetchCloudState();
+    if (!r.ok) {
+      // 오프라인: 로컬 저장으로 계속 동작, 온라인 복귀 시 동기화
+      syncReady = true;
+      setSyncStatus('offline');
+      flushSyncPending();
+      startSSE();
+    } else if (r.data === null) {
+      // 클라우드가 비어 있으면 현재 로컬(시드 포함)을 먼저 1회 업로드
+      const ok = await uploadLocalSnapshot();
+      syncReady = true;
+      setSyncStatus(ok ? 'live' : 'offline');
+      startSSE();
+    } else {
+      // 클라우드 최신값 반영 (로컬 미전송 변경은 유지 후 업로드)
+      const changed = applyCloudFull(r.data);
+      syncReady = true;
+      if (changed) { try { render(); } catch {} }
+      syncLastAt = Date.now();
+      flushSyncPending();
+      startSSE();
+    }
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') resyncNow(); });
+    window.addEventListener('online', () => { flushSyncPending(); resyncNow(); });
+  }
+
+  // ---- 부모 모드 상태 배지 / 요약 카드 ----
+  function formatSyncTime(ts) {
+    if (!ts) return '아직 없음';
+    const d = new Date(ts);
+    const p2 = (n) => String(n).padStart(2, '0');
+    const diff = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+    let rel;
+    if (diff < 5) rel = '방금';
+    else if (diff < 60) rel = diff + '초 전';
+    else if (diff < 3600) rel = Math.floor(diff / 60) + '분 전';
+    else rel = Math.floor(diff / 3600) + '시간 전';
+    return p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds()) + ' (' + rel + ')';
+  }
+  function updateParentCard() {
+    if (!IS_PARENT) return;
+    const progEl = document.getElementById('parentProgress');
+    const fillEl = document.getElementById('parentProgressFill');
+    const syncEl = document.getElementById('parentLastSync');
+    const todayMissions = syncHasCloudData ? getMissions().filter((x) => missionMatchesDay(x, TODAY_DOW)) : [];
+    const done = todayMissions.filter((x) => lsGet('check_' + TODAY + '_' + x.id, '') === '1').length;
+    if (progEl) {
+      progEl.textContent = syncHasCloudData ? (done + ' / ' + todayMissions.length + ' 완료') : '아직 없음';
+      progEl.setAttribute('aria-label', '오늘 미션 ' + done + ' / ' + todayMissions.length + ' 완료');
+    }
+    if (fillEl) fillEl.style.width = (todayMissions.length ? Math.round((done / todayMissions.length) * 100) : 0) + '%';
+    if (syncEl) syncEl.textContent = formatSyncTime(syncLastAt);
+  }
+  function updateParentUI() {
+    if (!IS_PARENT) return;
+    const badge = document.getElementById('parentBadge');
+    const map = {
+      connecting: ['👀 보기 전용 · 연결 중…', 'wait'],
+      live: ['👀 보기 전용 · 실시간 연결됨', 'live'],
+      polling: ['👀 보기 전용 · 자동 새로고침 중', 'warn'],
+      offline: ['👀 보기 전용 · 연결 끊김', 'off'],
+      waiting: ['👀 보기 전용 · 기록 기다리는 중', 'wait'],
+    };
+    const cur = map[syncStatus] || map.connecting;
+    if (badge) {
+      badge.textContent = cur[0];
+      badge.className = 'parent-badge ' + cur[1];
+    }
+    updateParentCard();
   }
 
   const TODAY = todayStr();
@@ -2213,7 +2754,8 @@ body {
   const HUNGER_MISSED_DAY_PENALTY = 15;       // extra -15% next day if yesterday wasn't all-cleared
 
   let viewLocked = false;
-  try { viewLocked = sessionStorage.getItem('pet_view_locked') === '1'; } catch {}
+  if (IS_PARENT) viewLocked = true;
+  else { try { viewLocked = sessionStorage.getItem('pet_view_locked') === '1'; } catch {} }
   function applyViewLockUI() {
     const root = document.getElementById('appRoot');
     const btn = document.getElementById('lockBtn');
@@ -2226,12 +2768,13 @@ body {
   }
   function guardLock() {
     if (viewLocked) {
-      showToast('🔒 보기 잠금 중이에요! 수정하려면 위 🔒를 눌러 주세요.');
+      showToast(IS_PARENT ? '👀 보기 전용 화면이에요! 수정은 재이 앱에서 해요.' : '🔒 보기 잠금 중이에요! 수정하려면 위 🔒를 눌러 주세요.');
       return true;
     }
     return false;
   }
   document.getElementById('lockBtn').addEventListener('click', () => {
+    if (IS_PARENT) return;
     viewLocked = !viewLocked;
     try { sessionStorage.setItem('pet_view_locked', viewLocked ? '1' : '0'); } catch {}
     if (viewLocked) {
@@ -2880,7 +3423,8 @@ body {
       dayStrip.appendChild(b);
     }
 
-    const missions = sortMissionsForDay(
+    const hasNoDataYet = IS_PARENT && !syncHasCloudData;
+    const missions = hasNoDataYet ? [] : sortMissionsForDay(
       getMissions().filter(m => missionMatchesDay(m, viewDow)),
       viewDow
     );
@@ -2892,7 +3436,9 @@ body {
       const empty = document.createElement('div');
       empty.className = 'all-clear-card';
       empty.style.opacity = '0.8';
-      empty.textContent = `${DAY_NAMES[viewDow]}요일에 등록된 미션이 아직 없어요!`;
+      empty.textContent = hasNoDataYet
+        ? '아직 재이의 기록이 올라오지 않았어요. 재이 앱을 한 번 열면 여기에 바로 보여요!'
+        : `${DAY_NAMES[viewDow]}요일에 등록된 미션이 아직 없어요!`;
       listEl.appendChild(empty);
     }
 
@@ -2986,7 +3532,7 @@ body {
             document.getElementById('photoViewModal').hidden = false;
           });
           row.appendChild(pvBtn);
-        } else if (m.requirePhoto) {
+        } else if (m.requirePhoto && !IS_PARENT) {
           const camBtn = document.createElement('button');
           camBtn.className = 'mission-cam-btn';
           camBtn.type = 'button';
@@ -3034,13 +3580,14 @@ body {
     document.getElementById('progressTag').textContent = isViewingToday
       ? `${doneCount} / ${missions.length} 완료`
       : `총 ${missions.length}개`;
-    const todayMsForBadge = getMissions().filter(x => missionMatchesDay(x, TODAY_DOW));
+    const todayMsForBadge = hasNoDataYet ? [] : getMissions().filter(x => missionMatchesDay(x, TODAY_DOW));
     const todayDoneForBadge = todayMsForBadge.filter(x => lsGet(`check_${TODAY}_${x.id}`, '') === '1').length;
     const gmb = document.getElementById('goMissionsBadge');
     if (gmb) gmb.textContent = `${todayDoneForBadge} / ${todayMsForBadge.length}`;
     document.getElementById('allClearCard').hidden = !(isViewingToday && missions.length > 0 && doneCount === missions.length);
     document.getElementById('manageBtn').classList.toggle('active', manageMode);
     document.getElementById('manageBtn').textContent = manageMode ? '완료' : '편집';
+    if (IS_PARENT) updateParentCard();
   }
 
   function renderCloset() {
@@ -3169,6 +3716,7 @@ body {
   }
 
   function toggleMission(m) {
+    if (viewLocked) return;
     const key = `check_${TODAY}_${m.id}`;
     const wasDone = lsGet(key, '') === '1';
     const stats = getStats();
@@ -4087,6 +4635,7 @@ body {
     confirmMissionModal.hidden = true;
   });
   confirmMissionOkBtn.addEventListener('click', () => {
+    if (viewLocked) return;
     const m = pendingConfirmMission;
     if (!m) return;
     if (pendingPhotoOnly) {
@@ -4233,13 +4782,19 @@ body {
   });
 
   applyViewLockUI();
-  syncHungerRules();
+  if (!IS_PARENT) syncHungerRules();
   render();
   setSpeech(getGreetingMessage());
-  checkPendingNudge();
-  setInterval(() => {
-    if (syncHungerRules()) render();
-  }, 60 * 1000);
+  if (!IS_PARENT) checkPendingNudge();
+  if (!IS_PARENT) {
+    setInterval(() => {
+      if (syncHungerRules()) render();
+    }, 60 * 1000);
+  } else {
+    // 마지막 동기화 시각(몇 초 전)을 주기적으로 새로 고침
+    setInterval(updateParentCard, 5000);
+  }
+  initSync();
 })();
 </script>
 </body>
